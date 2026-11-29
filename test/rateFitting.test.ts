@@ -50,7 +50,9 @@ describe('consecutiveMovesPct', () => {
       { timestamp: 3_600_000, vwap: 1.1 }, // +10%, consecutive
       { timestamp: 7_200_000 + 1, vwap: 2 }, // not exactly one more hour later: skipped
     ];
-    expect(consecutiveMovesPct(buckets)).toEqual([10]);
+    const moves = consecutiveMovesPct(buckets);
+    expect(moves).toHaveLength(1);
+    expect(moves[0]).toBeCloseTo(10, 9);
   });
 
   it('sorts its input first, so order does not matter', () => {
@@ -58,7 +60,9 @@ describe('consecutiveMovesPct', () => {
       { timestamp: 3_600_000, vwap: 1.1 },
       { timestamp: 0, vwap: 1 },
     ];
-    expect(consecutiveMovesPct(buckets)).toEqual([10]);
+    const moves = consecutiveMovesPct(buckets);
+    expect(moves).toHaveLength(1);
+    expect(moves[0]).toBeCloseTo(10, 9);
   });
 
   it('is empty for zero or one bucket', () => {

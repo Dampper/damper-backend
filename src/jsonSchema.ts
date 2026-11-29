@@ -48,7 +48,7 @@ export function validateAgainstSchema(schema: JsonSchema, data: unknown): string
         }
         const obj = value as Record<string, unknown>;
         for (const key of node.required ?? []) {
-          if (!(key in obj)) errors.push(`${path}.${key}: required property is missing`);
+          if (obj[key] === undefined) errors.push(`${path}.${key}: required property is missing`);
         }
         if (node.additionalProperties === false && node.properties) {
           for (const key of Object.keys(obj)) {
@@ -57,7 +57,7 @@ export function validateAgainstSchema(schema: JsonSchema, data: unknown): string
         }
         if (node.properties) {
           for (const [key, sub] of Object.entries(node.properties)) {
-            if (key in obj) check(sub, obj[key], `${path}.${key}`);
+            if (obj[key] !== undefined) check(sub, obj[key], `${path}.${key}`);
           }
         }
         return;

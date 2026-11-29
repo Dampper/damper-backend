@@ -128,6 +128,27 @@ export function assetParams(prefix: 'selling' | 'buying' | 'base' | 'counter', a
   };
 }
 
+/** A non-2xx Horizon response. `retryAfterMs` is set on a 429 that says how long to wait (see `withRetry`). */
+export class HorizonError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly retryAfterMs?: number,
+  ) {
+    super(message);
+    this.name = 'HorizonError';
+  }
+}
+
+/** `Retry-After` as milliseconds: either delta-seconds or an HTTP date. Undefined when absent or unparseable. */
+export function retryAfterMs(header: string | null, now: number = Date.now()): number | undefined {
+  if (header === null) return undefined;
+  const value = header.trim();
+  if (/^\d+$/.test(value)) return Number(value) * 1000;
+  const at = Date.parse(value);
+  return Number.isNaN(at) ? undefined : Math.max(0, at - now);
+}
+
 export async function horizon<T>(base: string, path: string, params: Record<string, string>): Promise<T> {
   const url = `${base}${path}?${new URLSearchParams(params)}`;
   const res = await fetch(url);

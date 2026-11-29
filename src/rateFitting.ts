@@ -91,7 +91,9 @@ export function consecutiveMovesPct(buckets: VwapBucket[], resolutionMs = 3_600_
 /** Nearest-rank percentile of a value already sorted ascending; 0 for an empty series. */
 export function percentile(sortedAsc: readonly number[], p: number): number {
   if (sortedAsc.length === 0) return 0;
-  const index = Math.min(sortedAsc.length - 1, Math.max(0, Math.ceil((p / 100) * sortedAsc.length) - 1));
+  // The epsilon absorbs float error: 0.999 * 1000 is 999.0000000000001, which ceil would push a whole rank up.
+  const rank = Math.ceil((p / 100) * sortedAsc.length - 1e-9);
+  const index = Math.min(sortedAsc.length - 1, Math.max(0, rank - 1));
   return sortedAsc[index]!;
 }
 

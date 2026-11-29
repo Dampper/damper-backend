@@ -64,6 +64,7 @@ export function resolveConfig(argv: string[], env: Env): KeeperConfig {
     ...flags,
     oracle: flags.oracle ?? str('DAMPER_ORACLE'),
     network: flags.network ?? str('DAMPER_NETWORK') ?? 'mainnet',
+    rpc: flags.rpc,
     interval: flags.interval ?? str('DAMPER_INTERVAL') ?? '300',
     submit: flags.submit || truthy('DAMPER_SUBMIT'),
     pool: flags.pool ?? str('DAMPER_POOL'),

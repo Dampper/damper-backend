@@ -2,6 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   depth,
   fetchOrderBook,
+  horizon,
+  HorizonError,
+  retryAfterMs,
   midPrice,
   ORDER_BOOK_PAGE_LIMIT,
   usdcToPushDown,
@@ -160,5 +163,30 @@ describe('order book truncation at Horizon\'s 200-level limit (#20)', () => {
     const d = depth(asksOnly);
     expect(d.upIsLowerBound).toBe(true);
     expect(d.downIsLowerBound).toBe(false);
+  });
+});
+
+describe('Retry-After on Horizon (#19)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('parses delta-seconds and HTTP dates, and ignores anything else', () => {
+    expect(retryAfterMs('7')).toBe(7000);
+    expect(retryAfterMs(' 0 ')).toBe(0);
+    const now = Date.parse('2026-11-29T00:00:00Z');
+    expect(retryAfterMs('Sun, 29 Nov 2026 00:00:05 GMT', now)).toBe(5000);
+    expect(retryAfterMs('Sat, 28 Nov 2026 23:00:00 GMT', now)).toBe(0);
+    expect(retryAfterMs(null)).toBeUndefined();
+    expect(retryAfterMs('soon')).toBeUndefined();
+  });
+
+  it('throws a HorizonError carrying the wait only for a 429', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 429, headers: { 'retry-after': '3' } })));
+    const limited = await horizon('https://horizon.example', '/order_book', {}).catch((e: unknown) => e);
+    expect(limited).toBeInstanceOf(HorizonError);
+    expect(limited).toMatchObject({ status: 429, retryAfterMs: 3000, message: 'horizon /order_book 429' });
+
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 503, headers: { 'retry-after': '3' } })));
+    const down = await horizon('https://horizon.example', '/order_book', {}).catch((e: unknown) => e);
+    expect(down).toMatchObject({ status: 503, retryAfterMs: undefined });
   });
 });
