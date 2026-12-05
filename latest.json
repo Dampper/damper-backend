@@ -1,0 +1,791 @@
+{
+  "scannedAt": "2026-12-05T07:49:45.568Z",
+  "ledger": 65834168,
+  "pools": [
+    {
+      "id": "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD",
+      "name": "Fixed",
+      "status": "on ice",
+      "borrowingOpen": false,
+      "oracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "supplyUsd": 112929264.59277537,
+      "borrowedUsd": 15289838.169939207,
+      "tier": "external",
+      "reserves": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM",
+          "priceUsd": 0.1058099,
+          "collateralFactor": 0.75,
+          "liabilityFactor": 1.3333333333333333,
+          "maxUtil": 0.7,
+          "supplied": 698671430.397026,
+          "borrowed": 723959.8414168,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "XLM"
+            ],
+            "maxDevPct": 60,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 19889383.317133307,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 51671845.809792064,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 60% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "symbol": "USDC",
+          "priceUsd": 1.0015096,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.9,
+          "supplied": 38869618.9617964,
+          "borrowed": 15156221.3209993,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "USDC"
+            ],
+            "maxDevPct": 20,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 51704863.39490783,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 19856365.73201754,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 20% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "symbol": "EURC",
+          "priceUsd": 1.081081,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.9,
+          "supplied": 69017.8358772,
+          "borrowed": 31574.7837668,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "EURC"
+            ],
+            "maxDevPct": 20,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 71528211.5418096,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 33017.585115767426,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 20% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CBAKAZUEJBAFA2DCGBRS2WKJT3FNIMJBHTFL76AY7XMAVEINQNNIQWAO",
+      "name": "Fixed v2.1",
+      "status": "admin active",
+      "borrowingOpen": true,
+      "oracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+      "supplyUsd": 335261.8123217018,
+      "borrowedUsd": 109042.69202091088,
+      "tier": "external",
+      "reserves": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM",
+          "priceUsd": 0.1058099,
+          "collateralFactor": 0.75,
+          "liabilityFactor": 1.3333333333333333,
+          "maxUtil": 0.7,
+          "supplied": 2108693.4137559,
+          "borrowed": 154137.2095755,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "XLM"
+            ],
+            "maxDevPct": 60,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 8193.606483930029,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 139875.20473665657,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 60% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "symbol": "USDC",
+          "priceUsd": 1.0015096,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.9,
+          "supplied": 62719.4777162,
+          "borrowed": 51255.2262698,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "USDC"
+            ],
+            "maxDevPct": 20,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 142868.66924417915,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 5200.141976407455,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 20% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "symbol": "EURC",
+          "priceUsd": 1.081081,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.9,
+          "supplied": 45627.4914107,
+          "borrowed": 38295.7873925,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CCVTVW2CVA7JLH4ROQGP3CU4T3EXVCK66AZGSM4MUQPXAI4QHCZPOATS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "EURC"
+            ],
+            "maxDevPct": 20,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 145075.34671306403,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 2993.464507522573,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 20% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS",
+      "name": "YieldBlox",
+      "status": "on ice",
+      "borrowingOpen": false,
+      "oracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+      "supplyUsd": 116123.9336825604,
+      "borrowedUsd": 40402.78475377649,
+      "tier": "medium",
+      "reserves": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM",
+          "priceUsd": 0.10573,
+          "collateralFactor": 0.75,
+          "liabilityFactor": 1.3333333333333333,
+          "maxUtil": 0.7,
+          "supplied": 656809.6196413,
+          "borrowed": 50280.1708872,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+            "upstreamKind": "reflector-dex",
+            "upstreamAsset": [
+              "Stellar",
+              "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA"
+            ],
+            "maxDevPct": 0,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "market": {
+            "mid": 0.10544315,
+            "up2x": 183033.52511145175,
+            "up10x": 183033.52511145175,
+            "up100x": 183033.52511145175,
+            "down2x": 178220.58326094312,
+            "down10x": 178220.58326094312,
+            "upIsLowerBound": true,
+            "downIsLowerBound": true,
+            "volume24hUsd": 4704180.086683699
+          },
+          "collateralSide": {
+            "exposureUsd": 8765.01737011403,
+            "costUsd": 183033.52511145175,
+            "tier": "low"
+          },
+          "debtSide": {
+            "exposureUsd": 43295.01429136861,
+            "costUsd": 178220.58326094312,
+            "tier": "medium"
+          },
+          "notes": [
+            "max_dev disabled"
+          ]
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "symbol": "USDC",
+          "priceUsd": 1,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.95,
+          "supplied": 41697.3875924,
+          "borrowed": 33364.6595773,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstreamKind": "unknown",
+            "maxAgeSec": 900,
+            "isBaseAsset": true
+          },
+          "collateralSide": {
+            "exposureUsd": 45812.173026002645,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 6247.858635479999,
+            "tier": "n/a"
+          },
+          "notes": [
+            "base asset: the aggregator always returns 1"
+          ]
+        },
+        {
+          "asset": "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV",
+          "symbol": "EURC",
+          "priceUsd": 1.0737791,
+          "collateralFactor": 0,
+          "liabilityFactor": 1.1111111111111112,
+          "maxUtil": 0.9,
+          "supplied": 778.1737066,
+          "borrowed": 615.5456583,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+            "upstreamKind": "reflector-dex",
+            "upstreamAsset": [
+              "Stellar",
+              "CDTKPWPLOURQA2SGTKTUQOWRCBZEORB4BWBOMJ3D3ZTQQSGE5F6JBQLV"
+            ],
+            "maxDevPct": 10,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "market": {
+            "mid": 1.07469525,
+            "up2x": 98626.79841397652,
+            "up10x": 99915.29841397652,
+            "up100x": 103821.16608149352,
+            "down2x": 86066.44688693712,
+            "down10x": 88738.39905157161,
+            "upIsLowerBound": false,
+            "downIsLowerBound": false,
+            "volume24hUsd": 274987.0649462
+          },
+          "collateralSide": {
+            "exposureUsd": 0,
+            "costUsd": 99915.29841397652,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 91.06793310666933,
+            "costUsd": 88738.39905157161,
+            "tier": "low"
+          },
+          "notes": [
+            "max_dev 10% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK",
+          "symbol": "AQUA",
+          "priceUsd": 0.0001765,
+          "collateralFactor": 0,
+          "liabilityFactor": 2,
+          "maxUtil": 0.7,
+          "supplied": 1506687.1327704,
+          "borrowed": 11602.1288446,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+            "upstreamKind": "reflector-dex",
+            "upstreamAsset": [
+              "Stellar",
+              "CAUIKL3IYGMERDRUN6YSCLWVAKIFG5Q4YJHUKM4S4NJZQIA3BAS6OJPK"
+            ],
+            "maxDevPct": 0,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "market": {
+            "mid": 0.0001767,
+            "up2x": 16086.01024091989,
+            "up10x": 166255.2888333537,
+            "up100x": 461724.4499157634,
+            "down2x": 1591.5533366390866,
+            "down10x": 3262.5917348971398,
+            "upIsLowerBound": false,
+            "downIsLowerBound": false,
+            "volume24hUsd": 33741.68946640001
+          },
+          "collateralSide": {
+            "exposureUsd": 0,
+            "costUsd": 166255.2888333537,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 184.10341951271099,
+            "costUsd": 3262.5917348971398,
+            "tier": "low"
+          },
+          "notes": [
+            "max_dev disabled"
+          ]
+        },
+        {
+          "asset": "CB226ZOEYXTBPD3QEGABTJYSKZVBP2PASEISLG3SBMTN5CE4QZUVZ3CE",
+          "symbol": "USDGLO",
+          "priceUsd": 1,
+          "collateralFactor": 0,
+          "liabilityFactor": 1.1111111111111112,
+          "maxUtil": 0.9,
+          "supplied": 669.9655732,
+          "borrowed": 0.0094436,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstreamKind": "unknown",
+            "maxAgeSec": 900,
+            "isBaseAsset": true
+          },
+          "collateralSide": {
+            "exposureUsd": 0,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 602.95957228,
+            "tier": "n/a"
+          },
+          "notes": [
+            "base asset: the aggregator always returns 1"
+          ]
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "symbol": "USTRY",
+          "priceUsd": 1.0784421,
+          "collateralFactor": 0,
+          "liabilityFactor": 1.1111111111111112,
+          "maxUtil": 0.8,
+          "supplied": 36.6800335,
+          "borrowed": 0.2770798,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+            "upstreamKind": "reflector-dex",
+            "upstreamAsset": [
+              "Stellar",
+              "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+            ],
+            "maxDevPct": 10,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "market": {
+            "mid": 1.08260005,
+            "up2x": 273426.7699475868,
+            "up10x": 273426.7699475868,
+            "up100x": 273551.4850869924,
+            "down2x": 259444.16064334792,
+            "down10x": 259444.16064334792,
+            "upIsLowerBound": false,
+            "downIsLowerBound": false,
+            "volume24hUsd": 685.0773901
+          },
+          "collateralSide": {
+            "exposureUsd": 0,
+            "costUsd": 273426.7699475868,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 31.3470193632687,
+            "costUsd": 259444.16064334792,
+            "tier": "low"
+          },
+          "notes": [
+            "max_dev 10% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "symbol": "CETES",
+          "priceUsd": 0.0605705,
+          "collateralFactor": 0,
+          "liabilityFactor": 1.25,
+          "maxUtil": 0.8,
+          "supplied": 30964.7892469,
+          "borrowed": 496.6624121,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CALI2BYU2JE6WVRUFYTS6MSBNEHGJ35P4AVCZYF3B6QOE3QKOB2PLE6M",
+            "upstreamKind": "reflector-dex",
+            "upstreamAsset": [
+              "Stellar",
+              "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+            ],
+            "maxDevPct": 10,
+            "resolutionSec": 300,
+            "maxAgeSec": 900,
+            "isBaseAsset": false
+          },
+          "market": {
+            "mid": 0.06051995,
+            "up2x": 80161.51179815628,
+            "up10x": 80260.3408752591,
+            "up100x": 80260.3408752591,
+            "down2x": 260016.64806990558,
+            "down10x": 260016.64806990558,
+            "upIsLowerBound": false,
+            "downIsLowerBound": false,
+            "volume24hUsd": 15305.665847100001
+          },
+          "collateralSide": {
+            "exposureUsd": 0,
+            "costUsd": 80260.3408752591,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 1470.359123031382,
+            "costUsd": 260016.64806990558,
+            "tier": "low"
+          },
+          "notes": [
+            "max_dev 10% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CCCRWH6Q3FNP3I2I57BDLM5AFAT7O6OF6GKQOC6SSJNDAVRZ57SPHGU2",
+          "symbol": "PYUSD",
+          "priceUsd": 1,
+          "collateralFactor": 0.9,
+          "liabilityFactor": 1.1111111111111112,
+          "maxUtil": 0.9,
+          "supplied": 1295.4724316,
+          "borrowed": 1028.6035211,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstream": "CD74A3C54EKUVEGUC6WNTUPOTHB624WFKXN3IYTFJGX3EHXDXHCYMXXR",
+            "upstreamKind": "unknown",
+            "maxAgeSec": 900,
+            "isBaseAsset": true
+          },
+          "collateralSide": {
+            "exposureUsd": 51922.70999414264,
+            "tier": "n/a"
+          },
+          "debtSide": {
+            "exposureUsd": 137.32166733999998,
+            "tier": "n/a"
+          },
+          "notes": [
+            "base asset: the aggregator always returns 1",
+            "fixed-price collateral (cf 0.90): a depeg is invisible to the pool"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDMAVJPFXPADND3YRL4BSM3AKZWCTFMX27GLLXCML3PD62HEQS5FPVAI",
+      "name": "Etherfuse",
+      "status": "admin frozen",
+      "borrowingOpen": false,
+      "oracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+      "supplyUsd": 14223.546367712339,
+      "borrowedUsd": 1182.0766680261875,
+      "tier": "external",
+      "reserves": [
+        {
+          "asset": "CAS3J7GYLGXMF6TDJBBYYSE3HQ6BBSMLNUQ34T6TZMYMW2EVH34XOWMA",
+          "symbol": "XLM",
+          "priceUsd": 0.10580991053705,
+          "collateralFactor": 0.75,
+          "liabilityFactor": 1.3333333333333333,
+          "maxUtil": 0.7,
+          "supplied": 8135.6870754,
+          "borrowed": 3334.7393726,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "XLM"
+            ],
+            "maxDevPct": 10,
+            "resolutionSec": 300,
+            "maxAgeSec": 600,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 11471.372002916049,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 249.7369504446713,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 10% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "symbol": "USDC",
+          "priceUsd": 1.00150965226045,
+          "collateralFactor": 0.95,
+          "liabilityFactor": 1.0526315789473684,
+          "maxUtil": 0.95,
+          "supplied": 5474.9578129,
+          "borrowed": 823.2059836,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+            "upstream": "CAFJZQWSED6YAWZU3GWRTOCNPPCGBN32L7QV43XX5LZLFTK6JLN34DLN",
+            "upstreamKind": "reflector-cex",
+            "upstreamAsset": [
+              "Other",
+              "USDC"
+            ],
+            "maxDevPct": 5,
+            "resolutionSec": 300,
+            "maxAgeSec": 600,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 7336.495751163472,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 4384.61320219725,
+            "tier": "external"
+          },
+          "notes": [
+            "priced from off-chain venues (Reflector CEX feed)",
+            "max_dev 5% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV",
+          "symbol": "CETES",
+          "priceUsd": 0.06040787411488,
+          "collateralFactor": 0.8,
+          "liabilityFactor": 1.25,
+          "maxUtil": 0.9,
+          "supplied": 108798.36245,
+          "borrowed": 23.5220505,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+            "upstream": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+            "upstreamKind": "operator-feed",
+            "upstreamAdmin": "GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH",
+            "upstreamAsset": [
+              "Stellar",
+              "CAL6ER2TI6CTRAY6BFXWNWA7WTYXUXTQCHUBCIBU5O6KM3HJFG6Z6VXV"
+            ],
+            "maxDevPct": 5,
+            "resolutionSec": 300,
+            "maxAgeSec": 600,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 5807.479865920031,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 5913.6290874406905,
+            "tier": "external"
+          },
+          "notes": [
+            "prices pushed by admin key GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH; not derived from SDEX trades",
+            "max_dev 5% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR",
+          "symbol": "USTRY",
+          "priceUsd": 1.08260148263561,
+          "collateralFactor": 0.9,
+          "liabilityFactor": 1.1111111111111112,
+          "maxUtil": 0.9,
+          "supplied": 619.1793201,
+          "borrowed": 3.1022846,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+            "upstream": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+            "upstreamKind": "operator-feed",
+            "upstreamAdmin": "GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH",
+            "upstreamAsset": [
+              "Stellar",
+              "CBLV4ATSIWU67CFSQU2NVRKINQIKUZ2ODSZBUJTJ43VJVRSBTZYOPNUR"
+            ],
+            "maxDevPct": 5,
+            "resolutionSec": 300,
+            "maxAgeSec": 600,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 11121.175486306427,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 599.9334670542946,
+            "tier": "external"
+          },
+          "notes": [
+            "prices pushed by admin key GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH; not derived from SDEX trades",
+            "max_dev 5% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        },
+        {
+          "asset": "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS",
+          "symbol": "TESOURO",
+          "priceUsd": 0.22584279604375,
+          "collateralFactor": 0.8,
+          "liabilityFactor": 1.25,
+          "maxUtil": 0.9,
+          "supplied": 2820.0355698,
+          "borrowed": 0,
+          "enabled": true,
+          "source": {
+            "poolOracle": "CAVRP26CWW6IUEXBRA3Q2T2SHBUVBC2DF43M4E23LEZGW5ZEIB62HALS",
+            "upstream": "CBWUSO5XZICR4FPKAQ4YDIYNZ2T26QMKUHWOSMPMWTXHFP3SJTAXGNCK",
+            "upstreamKind": "operator-feed",
+            "upstreamAdmin": "GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH",
+            "upstreamAsset": [
+              "Stellar",
+              "CD6M4R2322BYCY2LNWM74PEBQAQ63SA3DUJLI3L4225U4ZVCLMSCBCIS"
+            ],
+            "maxDevPct": 5,
+            "resolutionSec": 300,
+            "maxAgeSec": 600,
+            "isBaseAsset": false
+          },
+          "collateralSide": {
+            "exposureUsd": 11147.912707136906,
+            "tier": "external"
+          },
+          "debtSide": {
+            "exposureUsd": 573.1962462238156,
+            "tier": "external"
+          },
+          "notes": [
+            "prices pushed by admin key GDH3FRHOOWXYXEASH43N2VOVFOPJSVJF3EQFSLBLJYFPHOUAF4N4AETH; not derived from SDEX trades",
+            "max_dev 5% vs the previous round only (300s); a price held for two rounds passes"
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "pool": "CBYOBT7ZCCLQCBUYYIABZLSEGDPEUWXCUXQTZYOG3YBDR7U357D5ZIRF",
+      "error": "Failed to fetch oralce price: HostError: Error(Contract, #2)"
+    },
+    {
+      "pool": "CDE65QK2ROZ32V2LVLBOKYPX47TYMYO37Z6ASQTBRTBNK53C7C6QF4Y7",
+      "error": "ReserveConfig scvMap value malformed"
+    }
+  ]
+}
