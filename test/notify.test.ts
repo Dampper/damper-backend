@@ -115,6 +115,13 @@ describe('alertsFromReport', () => {
     expect(a.find((x) => x.code === 'action-failed')!.severity).toBe('warn');
   });
 
+  it('collects alerts about the oracle as a whole, kept apart from any one asset', () => {
+    const r = { ...report([]), oracleAlerts: [{ severity: 'critical' as const, code: 'admin-proposed', message: 'm' }] };
+    expect(alertsFromReport(r, 0)).toEqual([
+      { key: 'oracle|admin-proposed', asset: 'oracle', code: 'admin-proposed', severity: 'critical', message: 'm' },
+    ]);
+  });
+
   it('reports a keeper that keeps failing, but not the first failures', () => {
     expect(alertsFromReport(undefined, 2, 'rpc down')).toEqual([]);
     const a = alertsFromReport(undefined, 3, 'rpc down');

@@ -1,3 +1,4 @@
+import type { QueuedChange } from './control.js';
 import { describeAmount, gateStatus, type GateConfig, type PublishedEvidence } from './evidence.js';
 
 /**
@@ -29,6 +30,8 @@ export interface AssetState {
   evidence?: PublishedEvidence;
   /** The oracle's price decimals, for printing amounts. */
   decimals?: number;
+  /** Changes the admin has queued for this asset behind the contract's delay. */
+  queued?: QueuedChange[];
 }
 
 export const UNBOUNDED = 4_294_967_295; // u32::MAX, as in the contract

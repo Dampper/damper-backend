@@ -3,6 +3,7 @@ import type { Network } from '../config.js';
 import { ViewClient } from '../rpc.js';
 import { DEFAULTS, decide, type Alert, type Options } from './decide.js';
 import { readOracle, submitEvidence, submitPoke } from './chain.js';
+import { controlAlerts, queuedAlerts } from './control.js';
 import { buildEvidence, describeAmount, shouldPublish } from './evidence.js';
 import { depthFor, type ExposureSource } from './market-evidence.js';
 import { assetStatus, buildStatusReport, type StatusReport } from './status.js';
@@ -29,6 +30,8 @@ export interface TickReport {
   at: number;
   /** What the oracle reports for every asset right now, for a status page. Omitted when the pass itself failed before reading the oracle. */
   status?: StatusReport;
+  /** Alerts about the oracle as a whole: an admin transfer in progress, a queued or zero delay. */
+  oracleAlerts?: Alert[];
   rows: {
     asset: string;
     action: string;
@@ -50,9 +53,9 @@ export async function tick(
   now = Math.floor(Date.now() / 1000),
 ): Promise<TickReport> {
   const view = new ViewClient(cfg.network);
-  const { keeper, decimals, states } = await readOracle(view, cfg.oracle);
+  const { keeper, decimals, states, control } = await readOracle(view, cfg.oracle);
   const exposure = cfg.evidence && states.some((x) => x.state.gate) ? await cfg.evidence.exposure() : undefined;
-  const report: TickReport = { at: now, rows: [] };
+  const report: TickReport = { at: now, rows: [], oracleAlerts: controlAlerts(control, now) };
   const statuses: ReturnType<typeof assetStatus>[] = [];
 
   if (cfg.signer && cfg.signer.publicKey() !== keeper) {
@@ -78,12 +81,14 @@ export async function tick(
     const d = decide(state, now, suspicious.get(key), cfg.options ?? DEFAULTS);
     if (d.suspiciousSince === undefined) suspicious.delete(key);
     else suspicious.set(key, d.suspiciousSince);
+    const current = { policy: state.policy, gate: state.gate, anchor: state.anchor?.price };
+    const alerts = [...d.alerts, ...queuedAlerts(state.queued ?? [], current, now, decimals)];
 
     const row: TickReport['rows'][number] = {
       asset: key,
       action: d.action.kind,
       detail: 'reason' in d.action ? d.action.reason : '',
-      alerts: d.alerts,
+      alerts,
       evidence: evidenceRow ? { status: evidenceRow.status, detail: evidenceRow.detail, tx: evidenceRow.tx } : undefined,
       error: evidenceError,
     };
@@ -99,7 +104,7 @@ export async function tick(
       }
     }
     report.rows.push(row);
-    statuses.push(assetStatus(state, d.alerts));
+    statuses.push(assetStatus(state, alerts));
   }
   const networkLabel = cfg.network.passphrase.includes('Test') ? 'testnet' : 'mainnet';
   report.status = buildStatusReport(networkLabel, cfg.oracle, statuses, now);

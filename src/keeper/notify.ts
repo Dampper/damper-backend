@@ -121,6 +121,7 @@ export function alertsFromReport(report: TickReport | undefined, consecutiveFail
       message: `${consecutiveFailures} keeper passes in a row failed, so anchors are not being kept and nothing is watching: ${lastFailure ?? 'unknown error'}`,
     });
   }
+  for (const a of report?.oracleAlerts ?? []) out.push(toActive('oracle', a));
   for (const row of report?.rows ?? []) {
     for (const a of row.alerts) out.push(toActive(row.asset, a));
     if (row.error) {

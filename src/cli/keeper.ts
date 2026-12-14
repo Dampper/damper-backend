@@ -22,6 +22,7 @@ const TESTNET: Network = {
 
 function printReport(r: TickReport) {
   const time = new Date(r.at * 1000).toISOString();
+  for (const a of r.oracleAlerts ?? []) console.log(`${time} oracle [${a.severity}] ${a.code}: ${a.message}`);
   for (const row of r.rows) {
     const tail = row.poke
       ? ` tx ${row.poke.hash.slice(0, 12)}… ledger ${row.poke.ledger}`

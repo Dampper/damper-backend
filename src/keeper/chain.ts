@@ -7,8 +7,9 @@ import {
   rpc,
   xdr,
 } from '@stellar/stellar-sdk';
-import { sep40Other, sep40Stellar, type Sep40Asset, type ViewClient } from '../rpc.js';
+import { sep40Other, sep40Stellar, ViewError, type Sep40Asset, type ViewClient } from '../rpc.js';
 import { withRetry } from '../scan.js';
+import type { Control, QueuedChange } from './control.js';
 import type { AssetState } from './decide.js';
 
 function assetScVal(a: Sep40Asset): xdr.ScVal {
@@ -44,11 +45,99 @@ interface RawEvidence {
   timestamp: bigint;
 }
 
+/** How the host answers a call to a function the contract does not export. */
+export const isMissingFunction = (e: unknown) =>
+  e instanceof ViewError && /Error\(WasmVm, MissingValue\)/.test(e.message);
+
+type QueuedKind = Exclude<QueuedChange['kind'], 'delay'>;
+const CHANGE_VARIANT: Record<QueuedKind, string> = {
+  sources: 'Sources',
+  policy: 'Policy',
+  gate: 'Gate',
+  anchor: 'Anchor',
+};
+
+/** `Change` as the contract encodes it: a vector of the variant's name and its asset, if any. */
+function changeScVal(variant: string, asset?: Sep40Asset): xdr.ScVal {
+  const parts: xdr.ScVal[] = [xdr.ScVal.scvSymbol(variant)];
+  if (asset) parts.push(assetScVal(asset));
+  return xdr.ScVal.scvVec(parts);
+}
+
+/** `pending_change`'s answer, as `scValToNative` decodes it. */
+export interface RawPending {
+  eta: bigint;
+  value: [string, unknown];
+}
+
+/** Turn a decoded `Pending` into a `QueuedChange`. Throws on a shape the keeper does not know. */
+export function fromRaw(raw: RawPending): QueuedChange {
+  const eta = Number(raw.eta);
+  const [variant, v] = raw.value;
+  switch (variant) {
+    case 'Sources':
+      return {
+        kind: 'sources',
+        eta,
+        feeds: (v as [string, Sep40Asset][]).map(([oracle, asset]) => ({ oracle, asset: assetKey(asset) })),
+      };
+    case 'Policy': {
+      const p = v as RawPolicy;
+      return { kind: 'policy', eta, policy: { upBpsPerHour: p.up_bps_per_hour, downBpsPerHour: p.down_bps_per_hour, windowSecs: Number(p.window_secs) } };
+    }
+    case 'Gate': {
+      const g = v as RawGate;
+      return {
+        kind: 'gate',
+        eta,
+        gate: {
+          tightUpBpsPerHour: g.tight_up_bps_per_hour,
+          tightDownBpsPerHour: g.tight_down_bps_per_hour,
+          minCostRatioBps: g.min_cost_ratio_bps,
+          maxEvidenceAge: Number(g.max_evidence_age),
+        },
+      };
+    }
+    case 'Anchor':
+      return { kind: 'anchor', eta, price: v as bigint };
+    case 'Delay':
+      return { kind: 'delay', eta, secs: Number(v as bigint) };
+    default:
+      throw new Error(`unknown queued change ${String(variant)}`);
+  }
+}
+
+/**
+ * The delay, any queued change to it, and any admin transfer in progress. An oracle deployed
+ * before the delay existed has none of these functions: that, and only that, reads as
+ * unsupported. Any other failure fails the pass, like every other read.
+ */
+export async function readControl(view: ViewClient, oracle: string): Promise<Control> {
+  let delay: bigint;
+  try {
+    delay = await withRetry(() => view.call<bigint>(oracle, 'delay'));
+  } catch (e) {
+    if (isMissingFunction(e)) return { supported: false };
+    throw e;
+  }
+  const [pendingAdmin, queuedDelay] = await Promise.all([
+    withRetry(() => view.call<string | null>(oracle, 'pending_admin')),
+    withRetry(() => view.call<RawPending | null>(oracle, 'pending_change', [changeScVal('Delay')])),
+  ]);
+  return {
+    supported: true,
+    delaySecs: Number(delay),
+    pendingAdmin: pendingAdmin ?? undefined,
+    queuedDelay: queuedDelay ? (fromRaw(queuedDelay) as Extract<QueuedChange, { kind: 'delay' }>) : undefined,
+  };
+}
+
 /** Everything the keeper needs to know about every asset the oracle serves. */
 export async function readOracle(view: ViewClient, oracle: string) {
   const assets = await withRetry(() => view.call<Sep40Asset[]>(oracle, 'assets'));
   const keeper = await withRetry(() => view.call<string>(oracle, 'keeper'));
   const decimals = await withRetry(() => view.call<number>(oracle, 'decimals'));
+  const control = await readControl(view, oracle);
   const states: { key: string; asset: Sep40Asset; state: AssetState }[] = [];
   for (const asset of assets) {
     const arg = [assetScVal(asset)];
@@ -64,6 +153,16 @@ export async function readOracle(view: ViewClient, oracle: string) {
       read<RawGate>('gate'),
       read<RawEvidence>('evidence'),
     ]);
+    const queued: QueuedChange[] = [];
+    if (control.supported) {
+      const kinds = Object.keys(CHANGE_VARIANT) as QueuedKind[];
+      const raws = await Promise.all(
+        kinds.map((k) =>
+          withRetry(() => view.call<RawPending | null>(oracle, 'pending_change', [changeScVal(CHANGE_VARIANT[k], asset)])),
+        ),
+      );
+      for (const r of raws) if (r) queued.push(fromRaw(r));
+    }
     states.push({
       key: assetKey(asset),
       asset,
@@ -104,10 +203,11 @@ export async function readOracle(view: ViewClient, oracle: string) {
               timestamp: Number(evidence.timestamp),
             }
           : undefined,
+        queued: queued.length > 0 ? queued : undefined,
       },
     });
   }
-  return { keeper, decimals, states };
+  return { keeper, decimals, states, control };
 }
 
 export interface PokeResult {

@@ -96,7 +96,7 @@ npm run keeper -- --network testnet --oracle C... --exposure-usd 50000   # one n
 
 Evidence is published when none exists or a third of its life is used. Cost comes from the asset's Stellar DEX order book against USDC ([decision record 0004](docs/adr/0004-evidence-from-the-order-book.md)). Assets with no DEX market get no evidence and stay on the oracle's tight rate.
 
-Alerts, because a binding clamp looks like a normal price to the pool: `unseeded` and `no-quote` (the oracle returns nothing, so borrows revert), `suspicious-move`, `hold-expired`, `clamp-binding` (upstreams and quote differ by more than 2%), `anchor-stale`, `no-policy`, and for gated assets `evidence-stale` (the oracle is on its tight rate because no fresh evidence exists) and `gate-tight` (an attack in that direction would pay, so that direction is on its tight rate).
+Alerts, because a binding clamp looks like a normal price to the pool: `unseeded` and `no-quote` (the oracle returns nothing, so borrows revert), `suspicious-move`, `hold-expired`, `clamp-binding` (upstreams and quote differ by more than 2%), `anchor-stale`, `no-policy`, and for gated assets `evidence-stale` (the oracle is on its tight rate because no fresh evidence exists) and `gate-tight` (an attack in that direction would pay, so that direction is on its tight rate). On an oracle with the contract's delay, every change the admin has queued to loosen protection is reported while it waits: `sources-queued`, `policy-queued`, `gate-queued`, `reseed-queued`, `delay-queued`, and `admin-proposed` for a pending admin transfer, each critical, with what would change and when it can apply; `no-delay` warns when the delay is 0 ([ADR 0010](docs/adr/0010-alert-on-queued-changes.md)).
 
 ### Getting alerts to a person
 
