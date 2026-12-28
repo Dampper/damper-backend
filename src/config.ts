@@ -10,6 +10,12 @@ export const MAINNET: Network = {
   horizon: process.env.DAMPER_HORIZON_URL ?? 'https://horizon.stellar.org',
 };
 
+export const TESTNET: Network = {
+  rpc: 'https://soroban-testnet.stellar.org',
+  passphrase: 'Test SDF Network ; September 2015',
+  horizon: 'https://horizon-testnet.stellar.org',
+};
+
 /**
  * Blend V2 and V2.1 deployments. V2.1 runs the same pool contracts with its own
  * backstop and pool factory. Source: blend-capital/docs-v2 mainnet-deployments.md

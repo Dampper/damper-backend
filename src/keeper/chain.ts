@@ -250,6 +250,11 @@ export function submitPoke(view: ViewClient, signer: Keypair, oracle: string, as
   return submitInvoke(view, signer, oracle, 'poke', [assetScVal(asset)]);
 }
 
+/** Set a mock feed's price (testnet demo only; see `feedMock.ts`). */
+export function submitSetPrice(view: ViewClient, signer: Keypair, feed: string, asset: Sep40Asset, price: bigint) {
+  return submitInvoke(view, signer, feed, 'set_price', [assetScVal(asset), nativeToScVal(price, { type: 'i128' })]);
+}
+
 export function submitEvidence(
   view: ViewClient,
   signer: Keypair,

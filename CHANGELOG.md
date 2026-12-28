@@ -6,6 +6,7 @@ All notable changes to this repository are listed here. The format follows [Keep
 
 ### Added
 
+- `npm run feed-mock`: sets the testnet demo's mock feeds to XLM's mid price on the mainnet Stellar DEX, so the demo oracle keeps quoting. Dry run by default; refuses mainnet.
 - `render.yaml`: deploy the keeper as a Render Background Worker. Every CLI flag also reads from a same-named environment variable, so it needs no constructed argument string. Superseded as the deployed path by the GitHub Actions workflow below (Render has no free tier), but left in the repository.
 - `.github/workflows/keeper.yml`: run the keeper every 5 minutes on GitHub Actions instead, at no hosting cost. A `--state` file persists the suspicious-move hold clock (ADR 0003) across the fresh process each run starts, published to its own `keeper-state` branch.
 - `--status-file`: writes every asset's raw price, quote, anchor, policy, effective policy, evidence and alerts as JSON after each pass, published alongside the hold clock for the dashboard's status page (ADR 0009).

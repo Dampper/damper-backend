@@ -1,5 +1,5 @@
 import { Keypair } from '@stellar/stellar-sdk';
-import { MAINNET, type Network } from '../config.js';
+import { MAINNET, TESTNET } from '../config.js';
 import { tick, type TickReport } from '../keeper/run.js';
 import { fixedExposure, poolExposure } from '../keeper/market-evidence.js';
 import { Heartbeat } from '../keeper/heartbeat.js';
@@ -13,12 +13,6 @@ const values = resolveConfig(process.argv.slice(2), process.env);
 // The secret and the Telegram chat id are not ordinary flags (no `--secret`, read only from
 // the environment so they never show up in `ps`, logs or a saved command line).
 const env = (name: string) => process.env[name] || undefined;
-
-const TESTNET: Network = {
-  rpc: 'https://soroban-testnet.stellar.org',
-  passphrase: 'Test SDF Network ; September 2015',
-  horizon: 'https://horizon-testnet.stellar.org',
-};
 
 function printReport(r: TickReport) {
   const time = new Date(r.at * 1000).toISOString();

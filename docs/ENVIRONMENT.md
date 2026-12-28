@@ -8,6 +8,9 @@
 | `DAMPER_TELEGRAM_CHAT_ID` | keeper, with `--webhook-format telegram` | none | Chat (or channel) id `sendMessage` posts to. `DAMPER_ALERT_WEBHOOK` is then the bot's `https://api.telegram.org/bot<token>/sendMessage` URL. Required when the format is `telegram`. |
 | `DAMPER_HEARTBEAT_URL` | keeper | none | A monitor's ping URL (healthchecks.io, Uptime Kuma, Cronitor, ...). Requested with `GET` after each healthy pass, so the monitor alerts when pings stop. A secret: whoever has it can mark the keeper alive. https only (http for localhost). Without it a dead keeper goes unnoticed. |
 | `DAMPER_KEEPER_SECRET` | keeper, with `--submit`/`DAMPER_SUBMIT` | none | The keeper's secret key (`S...`). Read only from the environment, never printed. Must be the oracle's keeper address. |
+| `DAMPER_FEED_ADMIN_SECRET` | `feed-mock`, with `--submit` | none | The mock feeds' admin secret key (`S...`). Testnet only. Read only from the environment, never printed. |
+| `DAMPER_MOCK_FEEDS` | `feed-mock` | required, or `--feed` | Mock feed contract ids, separated by commas |
+| `DAMPER_MOCK_ASSET` | `feed-mock` | testnet's native XLM contract | The asset to set, as `Stellar:C...` or `Other:XLM`. Same as `--asset`. |
 
 Every other keeper flag also has an environment-variable form, read when the flag is not given, so a host that only offers an env var editor (Render, and similar) needs no constructed argument string:
 
@@ -41,10 +44,13 @@ npm run keeper -- --oracle C... [--network mainnet|testnet] [--rpc URL] [--once]
                   [--webhook-format json|slack|discord|telegram] [--alert-min critical|warn|info]
                   [--alert-reminder-hours 6] [--test-alert] [--test-heartbeat]
 npm run fit-rates -- --asset CODE:ISSUER [--days 180] [--horizon URL] [--quote CODE:ISSUER]
+npm run feed-mock -- --feed C... [--feed C... ...] [--asset Stellar:C...|Other:XLM] [--rpc URL] [--market-horizon URL] [--submit]
 npm run validate-report -- schemas/latest.schema.json reports/latest.json
 ```
 
 `fit-rates` reproduces damper-contracts [ADR 0005](https://github.com/Dampper/damper-contracts/blob/main/docs/adr/0005-rates-fitted-to-real-data.md)'s rate-fitting analysis for any asset: it pulls hourly SDEX `trade_aggregations` from Horizon (`--quote` defaults to `USDC_CLASSIC`, `--horizon` to `DAMPER_HORIZON_URL`/mainnet), turns them into a volume-weighted price series, measures the hour-over-hour percent move, and prints the p50/p90/p99/p99.9/max table plus a suggested tight and policy rate in bps/hour (see `src/rateFitting.ts`). It needs network access to Horizon; `test/rateFitting.test.ts` exercises the same code against a fixture recorded from a real pull, so the analysis itself is tested without one.
+
+`feed-mock` keeps the testnet demo alive. The demo oracle reads three mock feeds that hold whatever price their admin last set, so once those prices pass the oracle's `max_age` it returns no price. The command reads the mid of the XLM/USDC book on the mainnet Stellar DEX and calls `set_price` on each feed. It is a dry run unless `--submit` is given. It refuses to run if `--network` or `DAMPER_NETWORK` is anything but `testnet`, or if the RPC endpoint reports another network, and it refuses a book with an empty side or a spread above 5%. All feeds get the same price, so they show the oracle quoting, not independent sources agreeing. A feed that fails is reported and the others are still set; the exit code is then 1. It is not scheduled anywhere.
 
 `--interval` is in seconds and is raised to at least 60. Without `--submit` the keeper only reports.
 
