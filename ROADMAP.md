@@ -9,6 +9,8 @@
 - Alert delivery to a webhook, with de-duplication, reminders, resolution notices and retries.
 - Keeper heartbeat and a GitHub Actions schedule to run it (ADR 0006, ADR 0008).
 - Keeper status report: raw price, quote, anchor, policy, effective policy, evidence and alerts per asset, published for the dashboard's status page (ADR 0009).
+- Alerts on every change queued behind the oracle's delay, and on an admin transfer or delay change in progress (ADR 0010).
+- Testnet demo's mock feeds refreshed from a real price before every scheduled pass, so the dashboard has something live to show (ADR 0011).
 
 ## Next
 

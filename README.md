@@ -119,6 +119,17 @@ A keeper that dies outright cannot announce it, so it pings an external monitor 
 
 [`render.yaml`](render.yaml) deploys the same keeper as a long-running Render Background Worker instead, which avoids the fresh-process problem above entirely, but Render has no free tier for one. It is left in the repository, not deployed; see [decision record 0007](docs/adr/0007-render-worker.md).
 
+### Keeping the testnet demo alive
+
+The testnet demo oracle's feeds are admin-settable mock feeds (`contracts/mock-feed`), not real upstream oracles, so they hold whatever price was last set by hand and go stale past the oracle's `max_age` once nobody touches them. `npm run feed-mock` mirrors the mid of the mainnet XLM/USDC order book into them:
+
+```sh
+npm run feed-mock -- --feed C... [--feed C... ...]                       # dry run
+DAMPER_FEED_ADMIN_SECRET=S... npm run feed-mock -- --feed C... --submit  # publish
+```
+
+It refuses to run against anything but testnet. `keeper.yml` runs it before every scheduled pass when `DAMPER_MOCK_FEEDS` is set, so the demo keeps quoting without a person doing it by hand. See [decision record 0011](docs/adr/0011-refresh-testnet-mock-feeds.md).
+
 ## Development
 
 ```sh

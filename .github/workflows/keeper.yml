@@ -9,6 +9,11 @@ name: Keeper
 # The same branch also carries the oracle's status after each pass (--status-file), which
 # damper-frontend's status page reads, the same way damper-backend's own report reads
 # `reports`. See ADR 0009.
+#
+# On the testnet demo, DAMPER_MOCK_FEEDS also refreshes the mock feeds (#27) right before
+# the pass reads them, so the oracle has a fresh price to quote instead of ageing past its
+# max_age between hand-set prices. Left unset on a real deployment, which has no mock feeds
+# to refresh.
 
 on:
   schedule:
@@ -40,6 +45,16 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/keeper-state/keeper-state.json" -o data/keeper-state.json.tmp \
             && mv data/keeper-state.json.tmp data/keeper-state.json \
             || echo "no previous state (first run, or none published yet)"
+
+      - name: Refresh the testnet demo's mock feeds
+        if: vars.DAMPER_MOCK_FEEDS != ''
+        continue-on-error: true # a stale demo price is better than a keeper pass that never runs
+        env:
+          NODE_OPTIONS: --dns-result-order=ipv4first
+          DAMPER_NETWORK: ${{ vars.DAMPER_NETWORK }}
+          DAMPER_MOCK_FEEDS: ${{ vars.DAMPER_MOCK_FEEDS }}
+          DAMPER_FEED_ADMIN_SECRET: ${{ secrets.DAMPER_FEED_ADMIN_SECRET }}
+        run: npm run feed-mock -- --submit
 
       - name: Keeper pass
         env:

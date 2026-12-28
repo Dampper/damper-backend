@@ -14,3 +14,4 @@ Short notes on why the backend is built the way it is.
 | [0008](0008-github-actions-keeper.md) | Run the keeper on a GitHub Actions schedule, with its hold-state persisted | Accepted |
 | [0009](0009-oracle-status-report.md) | The keeper publishes a per-asset status report | Accepted |
 | [0010](0010-alert-on-queued-changes.md) | Alert on every change queued behind the oracle's delay | Accepted |
+| [0011](0011-refresh-testnet-mock-feeds.md) | Mirror a real price into the testnet demo's mock feeds | Accepted |
