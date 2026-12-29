@@ -17,6 +17,17 @@ More documentation:
 - [Decision records](docs/adr/README.md): why it is built this way
 - [Roadmap](ROADMAP.md) and [changelog](CHANGELOG.md)
 
+## Verify it yourself
+
+| Claim | Check it | Takes |
+|---|---|---|
+| The pool scan is real mainnet data, not a mockup | [reports/latest.json](https://raw.githubusercontent.com/Dampper/damper-backend/reports/latest.json), refreshed every 6h by a scheduled workflow | instant |
+| The keeper is actually running against the live testnet demo | [keeper-state/oracle-status.json](https://raw.githubusercontent.com/Dampper/damper-backend/keeper-state/oracle-status.json), republished after every pass | instant |
+| The scoring math holds, not just on the sample pools above | `npm test` ([test/score.test.ts](test/score.test.ts)) | ~5s |
+| A fresh scan against mainnet, read-only, no key needed | `npm run scan -- --pool C...` | ~10s |
+
+**Facts at a glance:** the scanner reads real mainnet Blend pools and real Stellar DEX order books, no mocks anywhere in that path · the keeper runs against a testnet demo oracle only · its cost figures are capital required to move a price, not attacker loss (see Known limitations) · two pools in the registry can't yet be scanned at all.
+
 ## Pool scanner
 
 Reads every Blend V2 / V2.1 pool it can find on mainnet and asks, for each reserve: if the oracle could be made to report a false price for this asset, how much could leave the pool, and what would it cost to produce that price?
