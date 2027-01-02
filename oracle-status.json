@@ -1,0 +1,47 @@
+{
+  "at": 1798873729,
+  "network": "testnet",
+  "oracle": "CCBCV5NCMEDCW4WPWF45P36JXZ7VV3QJR5T4X3CICJPGRYRDXKH636GQ",
+  "assets": [
+    {
+      "asset": "Stellar:CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+      "decimals": 7,
+      "policy": {
+        "upBpsPerHour": 1500,
+        "downBpsPerHour": 4294967295,
+        "windowSecs": 86400
+      },
+      "effectivePolicy": {
+        "upBpsPerHour": 150,
+        "downBpsPerHour": 4294967295,
+        "windowSecs": 86400
+      },
+      "gate": {
+        "tightUpBpsPerHour": 150,
+        "tightDownBpsPerHour": 4294967295,
+        "minCostRatioBps": 100000,
+        "maxEvidenceAge": 3600
+      },
+      "anchor": {
+        "price": "1028910",
+        "timestamp": 1798850198
+      },
+      "raw": "1032924",
+      "quote": "1032924",
+      "evidence": {
+        "upCost": "2898923314950",
+        "upExposure": "300000000000",
+        "downCost": "2103344970662",
+        "downExposure": "300000000000",
+        "timestamp": 1798469066
+      },
+      "alerts": [
+        {
+          "severity": "warn",
+          "code": "evidence-stale",
+          "message": "market evidence is 6744 min old (limit 60 min): the oracle is on its tight rate"
+        }
+      ]
+    }
+  ]
+}
